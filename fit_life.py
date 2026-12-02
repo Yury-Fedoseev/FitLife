@@ -1,26 +1,31 @@
-# Проект FitLife - MVP версия 1.0
+import sys
 
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
 
-# 1. Знакомство
-# TODO: Спроси у пользователя имя и сохрани в переменную user_name
-# TODO: Спроси возраст и сохрани в переменную user_age (не забудь преобразовать в число)
+print("\n" + "=" * 30)
+print("Hello! I am the FitLife Bot! Let's get started.")
+print("=" * 30, "\n")
 
+user_name = input('What is you name? - ')
+user_age = input('How old are you? - ')
+user_weight = input('Enter your weight (kg), (for example: 57.4) - ')
+user_height = input('Enter your height (m), (for example: 1.72) - ')
 
-# 2. Сбор данных
-# TODO: Запроси вес (в кг) и сохрани в user_weight (тип float)
-# TODO: Запроси рост (в метрах, например 1.75) и сохрани в user_height (тип float)
+user_age_int = int(user_age)
+user_weight_float = float(user_weight)
+user_height_float = float(user_height)
+user_name = user_name.title()
 
+bmi = round((user_weight_float / (user_height_float ** 2)), 1)
+water_per_kg = 30
+water_ml_to_l = 1000
+water_ml = user_weight_float * water_per_kg
+water_l = round((water_ml / water_ml_to_l), 2)
 
-# 3. Логика расчетов (Функции как "черный ящик": используем арифметику)
-# Формула ИМТ: вес разделить на (рост в квадрате)
-# TODO: Рассчитай bmi (Индекс массы тела)
-
-
-# Подсчет воды: вес * 30 мл
-# TODO: Рассчитай water_needed
-
-
-# 4. Вывод красивого результата
-# TODO: Используй f-строку, чтобы вывести приветствие, например: "Привет, Иван!"
-# TODO: Выведи возраст, ИМТ (округленный до 1 знака) и норму воды.
-print("Расчет окончен. Будьте здоровы!")
+print("\n" + "=" * 30)
+print(f"Report for the user: {user_name}")
+print(f"Your Body Mass Index (BMI): {bmi}")
+print(f"Recommended daily water intake: {water_l} liters")
+print("=" * 30)
+print("\n", "The calculation is complete. Stay healthy!", sep="")
